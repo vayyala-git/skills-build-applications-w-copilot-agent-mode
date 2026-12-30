@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
 import { useApiResource } from './useApiResource.js';
 
@@ -5,7 +6,7 @@ type Team = { name: string; mascot?: string; members?: Array<string | { name: st
 type TeamResponse = { teams: Team[] };
 
 export default function Teams() {
-  const state = useApiResource<TeamResponse>('/api/teams');
+  const state = useApiResource<TeamResponse>('/api/teams', getJson<TeamResponse>);
   return <CapabilityCard title="Teams" description="Manage teams and members.">
     {state.status === 'loading' && <p role="status">Loading teams...</p>}
     {state.status === 'error' && <p role="alert">Unable to load teams: {state.error.message}</p>}
